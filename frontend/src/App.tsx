@@ -1,4 +1,5 @@
-import { Router, Route, Navigate } from '@solidjs/router';
+import { Show } from 'solid-js';
+import { Router, Route, Navigate, useIsRouting, type RouteSectionProps } from '@solidjs/router';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
@@ -14,9 +15,28 @@ import { WorkflowPage } from '@/pages/workflow/WorkflowPage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
 import { UserManagementPage } from '@/pages/users/UserManagementPage';
 
+function RouterRoot(props: RouteSectionProps) {
+  const isRouting = useIsRouting();
+
+  return (
+    <>
+      <Show when={isRouting()}>
+        <div
+          role="progressbar"
+          aria-label="Navigating"
+          class="fixed top-0 left-0 right-0 z-[9999] h-1 bg-blue-500/20 overflow-hidden pointer-events-none"
+        >
+          <div class="h-full w-full bg-blue-600 animate-pulse origin-left" />
+        </div>
+      </Show>
+      {props.children}
+    </>
+  );
+}
+
 export function App() {
   return (
-    <Router>
+    <Router root={RouterRoot}>
       {/* Public Auth Routes */}
       <Route path="/login" component={LoginPage} />
       <Route path="/register" component={RegisterPage} />
