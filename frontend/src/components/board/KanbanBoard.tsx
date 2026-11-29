@@ -161,7 +161,7 @@ export function KanbanBoard(props: KanbanBoardProps) {
       <div class="flex items-center gap-3 mb-4 flex-wrap">
         {/* Sprint selector with RichSelect */}
         <Show when={activeSprints().length > 0}>
-          <div class="w-52">
+          <div class="w-full sm:w-52">
             <RichSelect
               size="sm"
               options={sprintSelectOptions()}
@@ -176,10 +176,10 @@ export function KanbanBoard(props: KanbanBoardProps) {
         </Show>
 
         {/* Search */}
-        <div class="relative w-52">
+        <div class="relative w-full sm:w-52">
           <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
-            class="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white placeholder-slate-400 transition"
+            class="w-full pl-9 pr-3 py-2 sm:py-1.5 text-base sm:text-xs border border-slate-300 rounded-lg outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 bg-white placeholder-slate-400 transition"
             placeholder="Search issues, keys…"
             value={globalSearchQuery()}
             onInput={(e) => setGlobalSearchQuery(e.currentTarget.value)}
@@ -187,7 +187,7 @@ export function KanbanBoard(props: KanbanBoardProps) {
         </div>
 
         {/* Priority filter with RichSelect */}
-        <div class="w-40">
+        <div class="w-full sm:w-40">
           <RichSelect
             size="sm"
             options={getPriorityFilterOptions()}
@@ -197,7 +197,7 @@ export function KanbanBoard(props: KanbanBoardProps) {
         </div>
 
         {/* Jira-style User / Assignee Quick Filter */}
-        <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+        <div class="flex flex-wrap items-center gap-2 sm:pl-2 sm:border-l sm:border-slate-200">
           <button
             type="button"
             onClick={() => {

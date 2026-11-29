@@ -446,14 +446,17 @@ export function WorkflowPage() {
 
       {/* Visual Canvas Area */}
       <div
-        class="relative w-full h-[620px] bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-inner select-none cursor-crosshair"
-        style={{
-          'background-image': 'radial-gradient(circle, #cbd5e1 1.2px, transparent 1.2px)',
-          'background-size': '24px 24px',
-        }}
+        class="relative w-full h-[620px] bg-slate-50 border border-slate-200 rounded-2xl overflow-auto shadow-inner select-none cursor-crosshair"
         onMouseMove={handleCanvasMouseMove}
         onMouseUp={handleCanvasMouseUp}
       >
+        <div
+          class="relative min-w-[1200px] min-h-[620px] h-full"
+          style={{
+            'background-image': 'radial-gradient(circle, #cbd5e1 1.2px, transparent 1.2px)',
+            'background-size': '24px 24px',
+          }}
+        >
         {/* Helper Hint */}
         <div class="absolute top-3 left-4 pointer-events-none z-10 flex items-center gap-2 text-[11px] font-medium text-slate-500 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full border border-slate-200/80 shadow-xs">
           <MousePointer class="w-3 h-3 text-blue-500" />
@@ -599,6 +602,7 @@ export function WorkflowPage() {
             );
           }}
         </For>
+        </div>
       </div>
 
       {/* Info Tip & Active Rules */}

@@ -30,7 +30,7 @@ export function ShowcaseApp() {
   };
 
   return (
-    <div class="min-h-screen bg-[#0A0D14] text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+    <div class="min-h-screen bg-[#0A0D14] text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white overflow-x-clip">
       {/* ── Background Gradients ── */}
       <div class="fixed inset-0 pointer-events-none z-0">
         <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-blue-600/20 via-purple-600/10 to-transparent blur-[120px] opacity-70" />
@@ -97,7 +97,7 @@ export function ShowcaseApp() {
           <ChevronRight class="w-3 h-3 text-purple-400/70" />
         </div>
 
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
+        <h1 class="text-[clamp(2rem,5vw+0.75rem,3.75rem)] font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
           The AI-Native Jira Alternative{' '}
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400">
             Built for Extreme Velocity
@@ -263,12 +263,12 @@ export function ShowcaseApp() {
             </p>
 
             {/* Visual simulation pill */}
-            <div class="mt-6 p-4 rounded-xl bg-black/40 border border-purple-500/20 font-mono text-xs text-slate-300 space-y-2">
-              <div class="flex items-center justify-between border-b border-purple-500/20 pb-2 text-[11px] text-purple-300 font-sans">
-                <span class="flex items-center gap-1.5"><FileSpreadsheet class="w-3.5 h-3.5" /> sample_ai_plan.xlsx (NextGen E-Commerce)</span>
-                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px]">gemini-1.5-flash &bull; 1,842 tokens &bull; ~$0.00025</span>
+            <div class="mt-6 p-3 sm:p-4 rounded-xl bg-black/40 border border-purple-500/20 font-mono text-xs text-slate-300 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-2 text-xs text-purple-300 font-sans">
+                <span class="flex items-center gap-1.5 min-w-0 break-words"><FileSpreadsheet class="w-3.5 h-3.5 shrink-0" /> sample_ai_plan.xlsx (NextGen E-Commerce)</span>
+                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-xs">gemini-1.5-flash &bull; 1,842 tokens &bull; ~$0.00025</span>
               </div>
-              <div class="grid grid-cols-3 gap-2 text-center pt-1 font-sans text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center pt-1 font-sans text-xs">
                 <div class="bg-slate-900/80 p-2 rounded border border-white/5">
                   <div class="text-purple-400 font-bold text-sm">3 Epics</div>
                   <div class="text-[10px] text-slate-500">Auth, Catalog, Billing</div>
@@ -295,7 +295,7 @@ export function ShowcaseApp() {
             <p class="text-sm text-slate-400 mt-2 leading-relaxed">
               Model your team's exact workflow visually. Link statuses with customizable transition arrows and strict permission controls.
             </p>
-            <div class="mt-6 flex items-center justify-between gap-1 text-[11px] font-mono text-slate-400 bg-black/30 p-3 rounded-lg border border-white/5">
+            <div class="mt-6 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs font-mono text-slate-400 bg-black/30 p-3 rounded-lg border border-white/5">
               <span class="px-2 py-1 rounded bg-slate-800 text-slate-200">Todo</span>
               <ArrowRight class="w-3.5 h-3.5 text-blue-400" />
               <span class="px-2 py-1 rounded bg-blue-900/40 text-blue-300">In Progress</span>
@@ -406,23 +406,23 @@ export function ShowcaseApp() {
           {/* Tab 1: AI Import Simulator */}
           <Show when={activeFeatureTab() === 'ai'}>
             <div class="space-y-6">
-              <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                <div class="min-w-0">
                   <h4 class="text-base font-bold text-white flex items-center gap-2">
-                    <Sparkles class="w-4 h-4 text-purple-400" />
+                    <Sparkles class="w-4 h-4 text-purple-400 shrink-0" />
                     Two-Phase Smart Ingestion
                   </h4>
                   <p class="text-xs text-slate-400 mt-0.5">Phase 1 gives a verified JSON preview before anything is written to the database.</p>
                 </div>
-                <div class="text-[11px] px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 font-mono">
+                <div class="text-xs px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 font-mono">
                   gemini-1.5-flash &bull; Auto-Fallback
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-black/40 p-4 rounded-xl border border-white/5 space-y-2">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Input: Raw Excel Sheet</div>
-                  <pre class="text-[10px] font-mono text-slate-400 leading-relaxed overflow-x-auto">
+                <div class="bg-black/40 p-4 rounded-xl border border-white/5 space-y-2 min-w-0">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Input: Raw Excel Sheet</div>
+                  <pre class="text-xs font-mono text-slate-400 leading-relaxed overflow-x-auto">
 {`Row 1: NextGen E-Commerce Roadmap (Q3 2026)
 Row 5: [WBS] [Deliverable] [Stream] [Milestone]
 1.0  Auth & IAM     Security  Milestone 1 (Alpha)
@@ -433,12 +433,12 @@ Row 5: [WBS] [Deliverable] [Stream] [Milestone]
                   </pre>
                 </div>
 
-                <div class="bg-purple-950/20 p-4 rounded-xl border border-purple-500/30 space-y-2">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-purple-400 flex items-center justify-between">
+                <div class="bg-purple-950/20 p-4 rounded-xl border border-purple-500/30 space-y-2 min-w-0">
+                  <div class="text-xs font-bold uppercase tracking-wider text-purple-400 flex flex-wrap items-center justify-between gap-2">
                     <span>Output: ManagEase Entities</span>
-                    <span class="text-[10px] text-emerald-400 flex items-center gap-1"><Check class="w-3 h-3" /> Validated</span>
+                    <span class="text-xs text-emerald-400 flex items-center gap-1"><Check class="w-3 h-3" /> Validated</span>
                   </div>
-                  <pre class="text-[10px] font-mono text-purple-200 leading-relaxed overflow-x-auto">
+                  <pre class="text-xs font-mono text-purple-200 leading-relaxed overflow-x-auto">
 {`✓ 2 Epics: "Security", "Catalog"
 ✓ 2 Sprints: "Milestone 1", "Milestone 2"
 ✓ 3 Issues:
@@ -455,15 +455,15 @@ Token Consumption: 1,842 ($0.00025)`}
           {/* Tab 2: Kanban Simulator */}
           <Show when={activeFeatureTab() === 'kanban'}>
             <div class="space-y-6">
-              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
                   <h4 class="text-base font-bold text-white flex items-center gap-2">
-                    <Layers class="w-4 h-4 text-blue-400" />
+                    <Layers class="w-4 h-4 text-blue-400 shrink-0" />
                     Interactive Kanban Experience
                   </h4>
                   <p class="text-xs text-slate-400 mt-0.5">Click column pills below to simulate moving tasks between workflow states.</p>
                 </div>
-                <div class="flex gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
+                <div class="flex flex-wrap gap-1 bg-black/40 p-1 rounded-lg border border-white/5">
                   <button
                     type="button"
                     onClick={() => setActiveBoardColumn('todo')}
@@ -525,7 +525,7 @@ Token Consumption: 1,842 ($0.00025)`}
                 <p class="text-xs text-slate-400 mt-0.5">Every project can define its own statuses and exact transition arrows.</p>
               </div>
 
-              <div class="grid grid-cols-4 gap-2 text-center text-xs">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
                 <div class="p-3 bg-slate-800/80 rounded-lg border border-slate-700">
                   <div class="font-bold text-slate-300">1. Backlog</div>
                   <div class="text-[10px] text-slate-500 mt-1">Initial entry</div>
@@ -664,20 +664,20 @@ Token Consumption: 1,842 ($0.00025)`}
 
       {/* ── Quickstart Callout ── */}
       <section class="relative z-10 py-16 px-4 sm:px-6 max-w-4xl mx-auto text-center">
-        <div class="rounded-3xl p-8 sm:p-12 bg-gradient-to-b from-blue-900/30 via-slate-900/80 to-slate-900 border border-blue-500/20 shadow-2xl relative overflow-hidden">
+        <div class="rounded-3xl p-5 sm:p-12 bg-gradient-to-b from-blue-900/30 via-slate-900/80 to-slate-900 border border-blue-500/20 shadow-2xl relative overflow-hidden">
           <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Run ManagEase Locally in Seconds</h2>
+          <h2 class="text-[clamp(1.5rem,3vw+0.5rem,2.25rem)] font-extrabold text-white tracking-tight">Run ManagEase Locally in Seconds</h2>
           <p class="text-sm text-slate-400 mt-3 max-w-xl mx-auto">
             Get the full platform up and running on your local machine with Docker Compose.
           </p>
 
           <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-2 max-w-xl mx-auto bg-black/60 p-2 rounded-xl border border-white/10 font-mono text-xs">
-            <Terminal class="w-4 h-4 text-blue-400 shrink-0 ml-2" />
-            <span class="text-slate-300 truncate select-all">git clone https://github.com/fvrvz/managease.git &amp;&amp; docker compose up -d</span>
+            <Terminal class="w-4 h-4 text-blue-400 shrink-0 ml-2 hidden sm:block" />
+            <span class="text-slate-300 w-full min-w-0 truncate select-all px-2 sm:px-0">git clone https://github.com/fvrvz/managease.git &amp;&amp; docker compose up -d</span>
             <button
               type="button"
               onClick={copyDockerCommand}
-              class="w-full sm:w-auto px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-sans font-semibold text-xs shrink-0 transition"
+              class="w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-sans font-semibold text-xs shrink-0 transition"
             >
               {copiedDockerCmd() ? 'Copied!' : 'Copy'}
             </button>
