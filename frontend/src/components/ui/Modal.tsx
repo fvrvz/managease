@@ -33,24 +33,25 @@ export function Modal(props: ModalProps) {
     <Show when={props.open}>
       <Portal>
         <div
-          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+          class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 backdrop-blur-sm"
           onClick={handleBackdrop}
           onKeyDown={handleKeyDown}
         >
           <div
             class={clsx(
-              'relative w-full bg-white rounded-xl shadow-modal overflow-hidden',
+              'relative w-full max-h-[calc(100dvh-1.5rem)] flex flex-col bg-white rounded-xl shadow-modal overflow-hidden',
               sizeMap[size()],
             )}
             role="dialog"
             aria-modal="true"
           >
             {props.title && (
-              <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-                <h2 class="text-base font-semibold text-slate-900">{props.title}</h2>
+              <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 shrink-0">
+                <h2 class="text-base font-semibold text-slate-900 truncate">{props.title}</h2>
                 <button
                   onClick={props.onClose}
-                  class="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                  aria-label="Close modal"
+                  class="min-w-10 min-h-10 flex items-center justify-center rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors shrink-0"
                 >
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
@@ -58,7 +59,7 @@ export function Modal(props: ModalProps) {
                 </button>
               </div>
             )}
-            <div class="overflow-y-auto max-h-[85vh]">{props.children}</div>
+            <div class="overflow-y-auto flex-1">{props.children}</div>
           </div>
         </div>
       </Portal>

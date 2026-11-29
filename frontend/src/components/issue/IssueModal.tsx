@@ -365,9 +365,9 @@ export function IssueModal(props: IssueModalProps) {
           </div>
 
           {/* Content */}
-          <div class="flex flex-1 overflow-hidden">
+          <div class="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden">
             {/* Left: main content */}
-            <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+            <div class="flex-1 lg:overflow-y-auto min-w-0 px-4 sm:px-6 py-4 sm:py-6 space-y-6">
               {/* Title */}
               <div>
                 <Show
@@ -611,7 +611,7 @@ export function IssueModal(props: IssueModalProps) {
             </div>
 
             {/* Right: metadata sidebar */}
-            <div class="w-72 border-l border-slate-200 bg-slate-50/70 overflow-y-auto px-5 py-6 space-y-5 flex-shrink-0">
+            <div class="w-full lg:w-72 border-t lg:border-t-0 lg:border-l border-slate-200 bg-slate-50/70 lg:overflow-y-auto px-4 sm:px-5 py-5 sm:py-6 space-y-5 shrink-0">
               {/* Status RichSelect */}
               <div>
                 <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5">Status</p>

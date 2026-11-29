@@ -7,6 +7,7 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 
 interface TopbarProps {
   sidebarCollapsed: boolean;
+  onOpenMobileMenu?: () => void;
   onCreateIssueClick: () => void;
 }
 
@@ -56,26 +57,36 @@ export const Topbar = (props: TopbarProps) => {
   return (
     <header
       ref={containerRef}
-      class={`fixed top-0 right-0 h-16 bg-white border-b border-slate-200 z-20 flex items-center justify-between px-6 transition-all duration-300 ${
-        props.sidebarCollapsed ? 'left-16' : 'left-64'
+      class={`fixed top-0 right-0 left-0 h-16 bg-white border-b border-slate-200 z-20 flex items-center justify-between gap-2 px-3 sm:px-6 transition-all duration-300 ${
+        props.sidebarCollapsed ? 'lg:left-16' : 'lg:left-64'
       }`}
     >
-      {/* Left: Breadcrumb / Page Title */}
-      <div class="flex items-center gap-3">
+      {/* Left: Mobile Menu + Breadcrumb / Page Title */}
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        <button
+          type="button"
+          onClick={() => props.onOpenMobileMenu?.()}
+          aria-label="Open navigation menu"
+          class="lg:hidden min-w-11 min-h-11 flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
         <Show when={params.projectKey}>
           <A
             href={`/projects/${params.projectKey}/board`}
-            class="text-xs font-semibold text-slate-500 hover:text-blue-600 transition"
+            class="hidden sm:inline text-xs font-semibold text-slate-500 hover:text-blue-600 transition truncate max-w-[140px]"
           >
             {currentProject()?.name || params.projectKey}
           </A>
-          <span class="text-slate-300 text-xs">/</span>
+          <span class="hidden sm:inline text-slate-300 text-xs">/</span>
         </Show>
-        <h1 class="text-lg font-bold text-slate-800 tracking-tight">{getPageTitle()}</h1>
+        <h1 class="text-base sm:text-lg font-bold text-slate-800 tracking-tight truncate">{getPageTitle()}</h1>
       </div>
 
       {/* Right: Search + Quick Action + Profile */}
-      <div class="flex items-center gap-3.5">
+      <div class="flex items-center gap-2 sm:gap-3.5 shrink-0">
         {/* Search Input with Autocomplete Preview */}
         <div class="relative hidden sm:block">
           <Search class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -136,14 +147,14 @@ export const Topbar = (props: TopbarProps) => {
         {/* Quick Issue Create Button */}
         <button
           onClick={props.onCreateIssueClick}
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-xs transition"
+          class="flex items-center gap-1.5 px-3 py-2 min-h-10 sm:min-h-0 sm:py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-xs transition"
         >
           <Plus class="w-4 h-4" />
-          <span>Create</span>
+          <span class="hidden sm:inline">Create</span>
         </button>
 
         {/* Notifications */}
-        <button class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition relative">
+        <button aria-label="Notifications" class="min-w-10 min-h-10 sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition relative">
           <Bell class="w-4 h-4" />
           <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-600"></span>
         </button>

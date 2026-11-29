@@ -14,11 +14,14 @@ import {
   Plus,
   GitFork,
   Users,
+  X,
 } from 'lucide-solid';
 import { currentProject, projects } from '@/stores/project.store';
 
 interface SidebarProps {
   collapsed: boolean;
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
   onToggle: () => void;
   onCreateIssueClick: () => void;
 }
@@ -78,24 +81,44 @@ export const Sidebar = (props: SidebarProps) => {
   ];
 
   return (
-    <aside
-      class={`fixed left-0 top-0 bottom-0 bg-[#0F172A] border-r border-slate-800 text-slate-300 z-30 transition-all duration-300 flex flex-col justify-between ${
-        props.collapsed ? 'w-16' : 'w-64'
-      }`}
-    >
-      {/* Top Header & Project Switcher */}
-      <div>
-        <div class="h-16 flex items-center px-4 border-b border-slate-800/80 gap-3">
-          <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 shrink-0">
-            ME
-          </div>
-          <Show when={!props.collapsed}>
-            <div class="overflow-hidden">
-              <span class="font-bold text-slate-100 text-base tracking-tight block truncate">ManagEase</span>
-              <span class="text-xs text-slate-400 block truncate font-medium">Agile Workspace</span>
+    <>
+      <Show when={props.mobileOpen}>
+        <div
+          class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 lg:hidden"
+          onClick={() => props.onCloseMobile()}
+        />
+      </Show>
+
+      <aside
+        class={`fixed left-0 top-0 bottom-0 bg-[#0F172A] border-r border-slate-800 text-slate-300 z-40 lg:z-30 transition-all duration-300 flex flex-col justify-between ${
+          props.mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        } ${
+          props.collapsed ? 'w-64 lg:w-16' : 'w-64'
+        }`}
+      >
+        {/* Top Header & Project Switcher */}
+        <div>
+          <div class="h-16 flex items-center justify-between px-4 border-b border-slate-800/80 gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 shrink-0">
+                ME
+              </div>
+              <Show when={!props.collapsed || props.mobileOpen}>
+                <div class="overflow-hidden">
+                  <span class="font-bold text-slate-100 text-base tracking-tight block truncate">ManagEase</span>
+                  <span class="text-xs text-slate-400 block truncate font-medium">Agile Workspace</span>
+                </div>
+              </Show>
             </div>
-          </Show>
-        </div>
+            <button
+              type="button"
+              onClick={() => props.onCloseMobile()}
+              aria-label="Close navigation menu"
+              class="lg:hidden min-w-10 min-h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0"
+            >
+              <X class="w-5 h-5" />
+            </button>
+          </div>
 
         {/* Current Project Pill */}
         <Show when={projectKey()}>
@@ -185,13 +208,14 @@ export const Sidebar = (props: SidebarProps) => {
         </Show>
         <button
           onClick={props.onToggle}
-          class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition mx-auto"
+          class="hidden lg:flex p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition mx-auto"
           title={props.collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {props.collapsed ? <ChevronRight class="w-4 h-4" /> : <ChevronLeft class="w-4 h-4" />}
         </button>
       </div>
     </aside>
+    </>
   );
 };
 export default Sidebar;
