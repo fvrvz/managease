@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+  overflow-x: clip;
+}
+
 /* ── Custom scrollbars ── */
 ::-webkit-scrollbar {
   width: 6px;
@@ -217,6 +222,9 @@ canvas {
   margin: 1rem 0;
 }
 .jira-markdown table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
   width: 100%;
   border-collapse: collapse;
   margin: 0.75rem 0;
