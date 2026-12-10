@@ -100,13 +100,18 @@ export const Sidebar = (props: SidebarProps) => {
         <div>
           <div class="h-16 flex items-center justify-between px-4 border-b border-slate-800/80 gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 shrink-0">
-                ME
-              </div>
               <Show when={!props.collapsed || props.mobileOpen}>
-                <div class="overflow-hidden">
-                  <span class="font-bold text-slate-100 text-base tracking-tight block truncate">ManagEase</span>
-                  <span class="text-xs text-slate-400 block truncate font-medium">Agile Workspace</span>
+                <img
+                  src="/brands/managease-dark.svg"
+                  alt="Managease"
+                  width="190"
+                  height="44"
+                  class="block h-auto w-[clamp(7.5rem,45vw,150px)] max-w-full"
+                />
+              </Show>
+              <Show when={props.collapsed && !props.mobileOpen}>
+                <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 shrink-0">
+                  ME
                 </div>
               </Show>
             </div>
