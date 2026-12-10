@@ -56,11 +56,15 @@ export function LoginPage() {
       <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-slate-100">
         {/* Logo / Header */}
         <div class="text-center mb-8">
-          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white font-black text-xl flex items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-500/30">
-            ME
-          </div>
-          <h1 class="text-2xl font-bold text-slate-900">Sign in to ManagEase</h1>
-          <p class="text-sm text-slate-500 mt-1">Jira-style agile planning & execution</p>
+          <img
+            src="/brands/managease.svg"
+            alt="Managease"
+            width="190"
+            height="44"
+            class="mx-auto mb-4 block h-auto w-[clamp(9rem,65vw,190px)] max-w-full"
+          />
+          <h1 class="text-2xl font-bold text-slate-900">Sign in to your workspace</h1>
+          <p class="text-sm text-slate-500 mt-1">Jira-style agile planning &amp; execution</p>
         </div>
 
         {/* Error message */}
