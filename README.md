@@ -98,6 +98,14 @@ managease/
 └── pnpm-workspace.yaml
 ```
 
+## Brand Assets
+
+The transparent Managease wordmarks are in [`frontend/public/brands/`](frontend/public/brands/). Use `managease.svg` on light surfaces and `managease-dark.svg` on dark surfaces.
+
+## CI/CD
+
+Pull requests and pushes to `dev` and `main` run frontend lint/build, showcase build, and a Rails autoloading check as independent jobs. pnpm and Ruby dependencies are cached from the workspace lockfile and `backend/Gemfile.lock`; stale runs are cancelled when a newer commit arrives on the same ref. The showcase deploy runs on `main`.
+
 ---
 
 ## Development Commands
