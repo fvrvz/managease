@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter frontend dev",
-    "build": "pnpm --filter frontend build",
-    "preview": "pnpm --filter frontend preview",
+    "dev": "pnpm --filter managease-frontend dev",
+    "build": "pnpm --filter managease-frontend build",
+    "preview": "pnpm --filter managease-frontend preview",
     "dev:showcase": "pnpm --filter managease-showcase dev",
     "build:showcase": "pnpm --filter managease-showcase build",
     "preview:showcase": "pnpm --filter managease-showcase preview",
