@@ -2,7 +2,7 @@
 
 module Auth
   class OmniauthCallbacksController < Devise::OmniauthCallbacksController
-    skip_before_action :verify_authenticity_token
+    skip_before_action :verify_authenticity_token, raise: false
 
     def openid_connect
       @user = User.from_omniauth(request.env['omniauth.auth'])
