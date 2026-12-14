@@ -6,3 +6,31 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
+tigris:
+  service: S3
+  access_key_id: <%= ENV["TIGRIS_ACCESS_KEY_ID"] || ENV["AWS_ACCESS_KEY_ID"] %>
+  secret_access_key: <%= ENV["TIGRIS_SECRET_ACCESS_KEY"] || ENV["AWS_SECRET_ACCESS_KEY"] %>
+  region: <%= ENV.fetch("TIGRIS_REGION", "auto") %>
+  bucket: <%= ENV.fetch("TIGRIS_BUCKET", ENV.fetch("AWS_BUCKET", "fayso-careers")) %>
+  endpoint: <%= ENV.fetch("TIGRIS_ENDPOINT", "https://t3.storage.dev") %>
+  force_path_style: false
+
+r2:
+  service: S3
+  access_key_id: <%= ENV["R2_ACCESS_KEY_ID"] || ENV["AWS_ACCESS_KEY_ID"] %>
+  secret_access_key: <%= ENV["R2_SECRET_ACCESS_KEY"] || ENV["AWS_SECRET_ACCESS_KEY"] %>
+  region: "auto"
+  bucket: <%= ENV.fetch("R2_BUCKET", ENV.fetch("AWS_BUCKET", "fayso-careers")) %>
+  endpoint: <%= ENV["R2_ENDPOINT"] %>
+  force_path_style: true
+
+s3:
+  service: S3
+  access_key_id: <%= ENV["AWS_ACCESS_KEY_ID"] %>
+  secret_access_key: <%= ENV["AWS_SECRET_ACCESS_KEY"] %>
+  region: <%= ENV.fetch("AWS_REGION", "us-east-1") %>
+  bucket: <%= ENV.fetch("AWS_BUCKET", "fayso-careers") %>
+  <% if ENV["S3_ENDPOINT"].present? %>
+  endpoint: <%= ENV["S3_ENDPOINT"] %>
+  force_path_style: <%= ENV.fetch("S3_FORCE_PATH_STYLE", "false") %>
+  <% end %>
