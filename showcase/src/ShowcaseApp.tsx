@@ -43,14 +43,15 @@ export function ShowcaseApp() {
       <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#0A0D14]/80 border-b border-white/5 transition">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-black text-white shadow-lg shadow-blue-500/25">
-              ME
-            </div>
-            <span class="font-extrabold text-lg tracking-tight text-white flex items-center gap-2">
-              ManagEase
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                v2.0
-              </span>
+            <img
+              src={`${import.meta.env.BASE_URL}brands/managease-dark.svg`}
+              alt="Managease"
+              width="190"
+              height="44"
+              class="h-9 w-auto"
+            />
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+              v2.0
             </span>
           </div>
 
@@ -105,7 +106,7 @@ export function ShowcaseApp() {
         </h1>
 
         <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Stop fighting sluggish legacy issue trackers. ManagEase combines fine-grained SolidJS reactivity,
+          Stop fighting sluggish legacy issue trackers. Managease combines fine-grained SolidJS reactivity,
           AI-powered Excel roadmap ingestion, draggable state machines, and bidirectional GitHub automation.
         </p>
 
@@ -259,7 +260,7 @@ export function ShowcaseApp() {
             </div>
             <h3 class="text-2xl font-bold text-white tracking-tight">Import Any Spreadsheet Structure</h3>
             <p class="text-sm text-slate-400 mt-2 max-w-xl leading-relaxed">
-              Never fight strict CSV templates again. ManagEase passes messy Excel workbooks, custom WBS numbers, and roadmap notes to Gemini or OpenAI, turning them into structured Epics, Sprints, and Issues with live token and cost estimation.
+              Never fight strict CSV templates again. Managease passes messy Excel workbooks, custom WBS numbers, and roadmap notes to Gemini or OpenAI, turning them into structured Epics, Sprints, and Issues with live token and cost estimation.
             </p>
 
             {/* Visual simulation pill */}
@@ -435,7 +436,7 @@ Row 5: [WBS] [Deliverable] [Stream] [Milestone]
 
                 <div class="bg-purple-950/20 p-4 rounded-xl border border-purple-500/30 space-y-2 min-w-0">
                   <div class="text-xs font-bold uppercase tracking-wider text-purple-400 flex flex-wrap items-center justify-between gap-2">
-                    <span>Output: ManagEase Entities</span>
+                    <span>Output: Managease Entities</span>
                     <span class="text-xs text-emerald-400 flex items-center gap-1"><Check class="w-3 h-3" /> Validated</span>
                   </div>
                   <pre class="text-xs font-mono text-purple-200 leading-relaxed overflow-x-auto">
@@ -567,7 +568,7 @@ Token Consumption: 1,842 ($0.00025)`}
                   <div class="text-blue-400">gh pr create --title "feat(auth): add OAuth2 provider"</div>
                 </div>
                 <div class="p-3 bg-slate-950 rounded-lg border border-white/5 space-y-1">
-                  <span class="text-slate-500"># 3. ManagEase GitHub Bot automatically links PR and moves MNG-42 to "In Review"</span>
+                  <span class="text-slate-500"># 3. Managease GitHub Bot automatically links PR and moves MNG-42 to "In Review"</span>
                   <div class="text-purple-400">&gt; Webhook received: PR #12 linked to MNG-42. Transitioned status to 'in_review'.</div>
                 </div>
               </div>
@@ -580,7 +581,7 @@ Token Consumption: 1,842 ($0.00025)`}
       <section id="comparison" class="relative z-10 py-20 px-4 sm:px-6 max-w-5xl mx-auto">
         <div class="text-center mb-16">
           <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Feature Comparison</h2>
-          <p class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">How ManagEase Compares</p>
+          <p class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">How Managease Compares</p>
         </div>
 
         <div class="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-md">
@@ -588,7 +589,7 @@ Token Consumption: 1,842 ($0.00025)`}
             <thead>
               <tr class="border-b border-white/10 bg-black/30 text-slate-300">
                 <th class="py-4 px-6 font-bold">Feature</th>
-                <th class="py-4 px-6 font-bold text-blue-400">ManagEase</th>
+                <th class="py-4 px-6 font-bold text-blue-400">Managease</th>
                 <th class="py-4 px-6 font-medium text-slate-400">Jira</th>
                 <th class="py-4 px-6 font-medium text-slate-400">Linear</th>
                 <th class="py-4 px-6 font-medium text-slate-400">Trello</th>
@@ -666,7 +667,7 @@ Token Consumption: 1,842 ($0.00025)`}
       <section class="relative z-10 py-16 px-4 sm:px-6 max-w-4xl mx-auto text-center">
         <div class="rounded-3xl p-5 sm:p-12 bg-gradient-to-b from-blue-900/30 via-slate-900/80 to-slate-900 border border-blue-500/20 shadow-2xl relative overflow-hidden">
           <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-          <h2 class="text-[clamp(1.5rem,3vw+0.5rem,2.25rem)] font-extrabold text-white tracking-tight">Run ManagEase Locally in Seconds</h2>
+          <h2 class="text-[clamp(1.5rem,3vw+0.5rem,2.25rem)] font-extrabold text-white tracking-tight">Run Managease Locally in Seconds</h2>
           <p class="text-sm text-slate-400 mt-3 max-w-xl mx-auto">
             Get the full platform up and running on your local machine with Docker Compose.
           </p>
@@ -689,10 +690,12 @@ Token Consumption: 1,842 ($0.00025)`}
       <footer class="mt-auto border-t border-white/5 py-8 px-4 sm:px-6 text-center text-xs text-slate-500">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-2">
-            <div class="w-6 h-6 rounded bg-blue-600 flex items-center justify-center font-bold text-white text-[10px]">
-              ME
-            </div>
-            <span class="font-bold text-slate-300">ManagEase</span>
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt="Managease"
+              class="w-6 h-6 rounded shrink-0"
+            />
+            <span class="font-bold text-slate-300">Managease</span>
             <span>&bull; Open Source Agile Platform</span>
           </div>
 

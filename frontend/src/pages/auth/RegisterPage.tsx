@@ -32,11 +32,15 @@ export function RegisterPage() {
     <div class="min-h-screen bg-slate-900 flex flex-col justify-center items-center p-4">
       <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-slate-100">
         <div class="text-center mb-8">
-          <div class="w-12 h-12 rounded-xl bg-blue-600 text-white font-black text-xl flex items-center justify-center mx-auto mb-3 shadow-lg shadow-blue-500/30">
-            ME
-          </div>
+          <img
+            src="/brands/managease.svg"
+            alt="Managease"
+            width="190"
+            height="44"
+            class="mx-auto mb-3 h-11 w-auto"
+          />
           <h1 class="text-2xl font-bold text-slate-900">Create an Account</h1>
-          <p class="text-sm text-slate-500 mt-1">Get started with ManagEase</p>
+          <p class="text-sm text-slate-500 mt-1">Get started with Managease</p>
         </div>
 
         <Show when={localError() || authError()}>
