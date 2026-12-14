@@ -699,7 +699,7 @@ Token Consumption: 1,842 ($0.00025)`}
             <span>&bull; Open Source Agile Platform</span>
           </div>
 
-          <div class="flex items-center gap-6">
+          <div class="flex flex-wrap items-center justify-center gap-6">
             <a href="https://github.com/fvrvz/managease" target="_blank" rel="noreferrer" class="hover:text-slate-300 transition">
               GitHub Repository
             </a>
@@ -708,6 +708,21 @@ Token Consumption: 1,842 ($0.00025)`}
             </a>
             <a href="https://github.com/fvrvz/managease/blob/main/LICENSE" target="_blank" rel="noreferrer" class="hover:text-slate-300 transition">
               MIT License
+            </a>
+            <a
+              href="https://fayso.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition"
+            >
+              <span>Powered by</span>
+              <img
+                src={`${import.meta.env.BASE_URL}fayso-logo-dark.svg`}
+                alt="FaySo"
+                width="72"
+                height="21"
+                class="h-4 w-auto"
+              />
             </a>
           </div>
         </div>
