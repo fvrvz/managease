@@ -14,6 +14,7 @@ import {
   Plus,
   GitFork,
   Users,
+  Briefcase,
   X,
 } from 'lucide-solid';
 import { currentProject, projects } from '@/stores/project.store';
@@ -77,6 +78,11 @@ export const Sidebar = (props: SidebarProps) => {
       label: 'Settings',
       icon: Settings,
       href: `/projects/${projectKey()}/settings`,
+    },
+    {
+      label: 'Hiring & Careers',
+      icon: Briefcase,
+      href: '/hiring',
     },
   ];
 

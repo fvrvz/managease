@@ -14,6 +14,7 @@ import { ImportPage } from '@/pages/settings/ImportPage';
 import { WorkflowPage } from '@/pages/workflow/WorkflowPage';
 import { SettingsPage } from '@/pages/settings/SettingsPage';
 import { UserManagementPage } from '@/pages/users/UserManagementPage';
+import { HiringPage } from '@/pages/hiring/HiringPage';
 
 function RouterRoot(props: RouteSectionProps) {
   const isRouting = useIsRouting();
@@ -56,6 +57,7 @@ export function App() {
         <Route path="projects/:projectKey/users" component={UserManagementPage} />
         <Route path="projects/:projectKey/import" component={ImportPage} />
         <Route path="projects/:projectKey/settings" component={SettingsPage} />
+        <Route path="hiring" component={HiringPage} />
       </Route>
 
       {/* Fallback */}

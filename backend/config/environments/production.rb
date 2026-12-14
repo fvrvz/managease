@@ -6,7 +6,7 @@ Rails.application.configure do
   config.enable_reloading = false
   config.eager_load = true
   config.consider_all_requests_local = false
-  config.active_storage.service = :local
+  config.active_storage.service = ENV.fetch('STORAGE_PROVIDER', ENV.fetch('STORAGE_SERVICE', 'local')).to_sym
   config.force_ssl = false
 
   config.logger = ActiveSupport::Logger.new(STDOUT)
