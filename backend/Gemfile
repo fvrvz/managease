@@ -21,6 +21,7 @@ gem 'roo'
 gem 'acts_as_list'
 gem 'image_processing', '>= 1.2'
 gem 'active_storage_validations'
+gem 'aws-sdk-s3', require: false
 gem 'bootsnap', require: false
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
 

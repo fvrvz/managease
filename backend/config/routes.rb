@@ -101,6 +101,25 @@ Rails.application.routes.draw do
 
       # Comments (also accessible standalone)
       resources :comments, only: [:show, :update, :destroy]
+
+      # Public Careers API (consumed by fayso.org/careers)
+      namespace :public do
+        resources :jobs, only: [:index, :show], param: :slug do
+          member do
+            post :apply
+          end
+        end
+      end
+
+      # Authenticated HR / Hiring Admin API
+      namespace :hiring do
+        resources :jobs, only: [:index, :show, :create, :update, :destroy]
+        resources :applications, only: [:index, :update] do
+          member do
+            get :resume
+          end
+        end
+      end
     end
   end
 

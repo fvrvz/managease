@@ -14,6 +14,7 @@ import {
   Plus,
   GitFork,
   Users,
+  Briefcase,
   X,
 } from 'lucide-solid';
 import { currentProject, projects } from '@/stores/project.store';
@@ -78,6 +79,11 @@ export const Sidebar = (props: SidebarProps) => {
       icon: Settings,
       href: `/projects/${projectKey()}/settings`,
     },
+    {
+      label: 'Hiring & Careers',
+      icon: Briefcase,
+      href: '/hiring',
+    },
   ];
 
   return (
@@ -110,9 +116,11 @@ export const Sidebar = (props: SidebarProps) => {
                 />
               </Show>
               <Show when={props.collapsed && !props.mobileOpen}>
-                <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 shrink-0">
-                  ME
-                </div>
+                <img
+                  src="/favicon.svg"
+                  alt="Managease"
+                  class="w-9 h-9 rounded-lg shrink-0"
+                />
               </Show>
             </div>
             <button
